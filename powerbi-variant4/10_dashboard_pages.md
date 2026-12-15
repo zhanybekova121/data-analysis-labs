@@ -51,3 +51,7 @@ Drill Down открывает категорию и показывает её т
 
 - Для мер `Average Selling Price` и `Average Receipt` задано 2 знака после запятой, для `Total Sales` и `Insurance Sales` — валюта с 2 знаками.
 - Срезы приведены к стилю Dropdown и выровнены по сетке.
+
+## Visual titles
+
+Each visual title starts with the question it answers: Q1 (monthly Total Sales), Q2 (categories), Q3 (customer_type), Q4 (Top 10 products), Q5 (Total Sales vs last year), Q6 (KPI: Insurance Sales and Total Sales), Q7 (Average Selling Price and Price Level). The screenshots above show these titles.
