@@ -9,7 +9,7 @@
 | `Calendar` | да | Source → Promoted Headers → Changed Type | Заголовки из первой строки; `date` → Date, числа → Whole Number, `is_weekend` → True/False |
 | `Categories` | да | Source → Changed Type → Promoted Headers → Changed Type1 | Заголовки из первой строки; оба столбца текст. Первый Changed Type добавил Power BI автоматически, он ни на что не влияет |
 | `Pharmacies` | да | Source → Changed Type → Promoted Headers → Changed Type1 → **Replaced Value** | Пустой `city` → `Unknown` (3 из 20 аптек), правило проекта для текстовых пропусков |
-| `Inventory` | да | Source → Promoted Headers → Changed Type | Ключи текст, `stock_quantity` и `reorder_level` → Whole Number |
+| `Inventory` | да | Source → Promoted Headers → Changed Type → **Replaced Errors** | Ключи текст, `stock_quantity` и `reorder_level` → Whole Number; 8 значений `N/A` в `stock_quantity` после смены типа стали Error, Replace Errors заменяет их на null |
 | `Prescriptions` | да | Source → Promoted Headers → Changed Type | `prescription_date` → Date, остальное текст |
 | `Products` | да | Source → Promoted Headers → **unit_price: Russian locale** → **unit_cost: English locale** → **Trim product_name** → **Removed Duplicates** → **Added Conditional Column** (`Price Class`) → **Added Custom** (`Margin %`) → Changed Type → **Merged Queries** → Expanded Categories → Removed Columns | см. ниже |
 | `Sale_Items` | да | Source → Promoted Headers → Changed Type → **Removed Duplicates1** → **Merged Queries** → Expanded Products → Removed Columns | см. ниже |
@@ -27,6 +27,8 @@
 **`customer_type`.** Было 12 написаний одних и тех же трёх значений. Trim убирает пробелы по краям, Capitalize Each Word приводит регистр (`INSURANCE`, `insurance` → `Insurance`). Результат: Regular, Loyalty, Insurance.
 
 **Десятичный разделитель (`Products`).** `unit_price` записан с запятой (60,85) → Using Locale → Russian. `unit_cost` записан с точкой (46.21) → Using Locale → English (United States). Если применить одну локаль к обоим, одно из чисел превратится в Error или в неверное значение.
+
+**`N/A` в `Inventory[stock_quantity]`.** В 8 строках из 700 вместо числа записано `N/A`. Правило проекта: нечисловое значение не должно оставаться Error, поэтому после Changed Type добавлен шаг Replace Errors → `null`. Эти остатки пустые, `MAX`, `Highest Stock` и `Stock Gap` их пропускают.
 
 **Trim `product_name`.** Лишние пробелы у 12 названий.
 
