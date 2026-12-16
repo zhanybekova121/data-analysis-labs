@@ -37,7 +37,7 @@ Drill Down открывает категорию и показывает её т
 | Срез по году | `Calendar[year]`, стиль Tile, выбран 2026 | Q5 |
 | Clustered column chart | X: `month_name`, Values: `Total Sales`, `Total Sales LY` | Q5 |
 | Table | `category_name`, `Average Selling Price`, `Price Level`; правила цвета: Низкий — красный, Средний — жёлтый, Высокий — синий | Q7 |
-| Text box | 5 выводов и рекомендация | Q8 |
+| Text box | 5 выводов и рекомендация; цифры за весь период 2025–2026 (срез года влияет только на график Q5) | Q8 |
 
 `Total Sales LY` пустая для 2025 (данных за 2024 нет), поэтому сравнение показывается при выбранном 2026.
 
