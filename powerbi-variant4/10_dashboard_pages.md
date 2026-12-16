@@ -55,3 +55,7 @@ Drill Down открывает категорию и показывает её т
 ## Visual titles
 
 Each visual title starts with the question it answers: Q1 (monthly Total Sales), Q2 (categories), Q3 (customer_type), Q4 (Top 10 products), Q5 (Total Sales vs last year), Q6 (KPI: Insurance Sales and Total Sales), Q7 (Average Selling Price and Price Level). The screenshots above show these titles.
+
+## Slicer interactions on page 3
+
+The year slicer (2026) filters only the Q5 chart (Total Sales vs Total Sales LY). In Edit interactions it is set to None for the Q7 table, so the table of Average Selling Price and Price Level by category shows the whole period (2025 + 2026) and matches the answer to Q7: Category 5 = 44.36 (lowest), Category 6 = 54.17 (highest), total 47.47.
