@@ -12,5 +12,6 @@
 | `Products` | все столбцы | 5 полных дубликатов: 205 строк, но 200 уникальных `product_id` | Column distribution; Keep Duplicates по всем столбцам | Remove Duplicates (после проверки, что строки совпадают полностью) |
 | `Sale_Items` | все столбцы | 20 полных дубликатов: 4220 строк, но 4200 различных `sale_item_id` (4200 distinct, 4180 unique) | Column distribution; Keep Duplicates по всем столбцам | Remove Duplicates (после проверки полного совпадения) |
 | `Pharmacies` | `city` | Пропуски: 3 пустых значения из 20 (15%) | Column quality: Empty 15% | Replace Values: пусто → Unknown (правило проекта для текста) |
+| `Inventory` | `stock_quantity` | Нечисловое значение `N/A` в числовом поле: 8 строк из 700 (после перевода в Whole Number они становятся Error) | Column quality: Error 1% после Changed Type; поиск `N/A` в CSV | Replace Errors → null (правило проекта: нечисловое не должно быть Error, оставляем пустым) |
 
-Нечисловых значений в числовых столбцах, слов вроде «days» или «N/A» в значениях и осиротевших внешних ключей в этих файлах не найдено. Проверка: Column profile и Merge Queries с типом Left Anti.
+Других нечисловых значений в числовых столбцах (кроме `N/A` в `Inventory[stock_quantity]`), слов вроде «days» в значениях и осиротевших внешних ключей в этих файлах не найдено. Проверка: Column profile и Merge Queries с типом Left Anti.
