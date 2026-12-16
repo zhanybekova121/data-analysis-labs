@@ -41,6 +41,8 @@ Drill Down открывает категорию и показывает её т
 
 `Total Sales LY` пустая для 2025 (данных за 2024 нет), поэтому сравнение показывается при выбранном 2026.
 
+Категории с нетипичным уровнем `Price Level` (все остальные «Средний»): Category 5 — «Низкий» (44.36), Category 3 — «Высокий» (50.26), Category 6 — «Высокий» (54.17).
+
 ## Страница 4. Product Details (Drill Through)
 
 ![Product Details](images/10_page4_product_details.jpg)
